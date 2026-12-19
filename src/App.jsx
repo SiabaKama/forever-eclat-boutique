@@ -2,10 +2,10 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import catalogConfig from "./data/catalogConfig";
 import {
   buildWhatsAppUrl,
-  getInitials,
   getOpenStatus,
   normalizeText,
 } from "./lib/catalog";
+import BrandLogo from "./components/BrandLogo";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import ProductCard from "./components/ProductCard";
@@ -405,9 +405,13 @@ export default function App() {
       <footer className="site-footer">
         <div className="page-shell site-footer__inner">
           <div className="footer-brand">
-            <span className="footer-brand__mark" aria-hidden="true">
-              {getInitials(config.businessName)}
-            </span>
+            <BrandLogo
+              className="footer-logo"
+              width="80"
+              height="80"
+              loading="lazy"
+              decoding="async"
+            />
             <div>
               <strong>{config.businessName}</strong>
               <p>{config.tagline}</p>

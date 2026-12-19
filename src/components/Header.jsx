@@ -1,4 +1,4 @@
-import { getInitials } from "../lib/catalog";
+import BrandLogo from "./BrandLogo";
 import { BagIcon, ClockIcon, PinIcon } from "./Icons";
 
 export default function Header({ config, status, cartCount, onOpenCart }) {
@@ -15,9 +15,14 @@ export default function Header({ config, status, cartCount, onOpenCart }) {
           href="#top"
           aria-label={`${config.businessName} — retour à l'accueil`}
         >
-          <span className="brand-mark" aria-hidden="true">
-            {getInitials(config.businessName)}
-          </span>
+          <BrandLogo
+            className="brand-logo"
+            width="64"
+            height="64"
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+          />
           <span className="brand-copy">
             <span className="brand-name">
               {mainName}

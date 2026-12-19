@@ -7,6 +7,7 @@ Un catalogue vitrine **mobile-first**, rapide et 100 % statique pour **Forever �
 - **Un seul fichier de configuration** pour la boutique : `src/data/catalogConfig.js`
 - **16 produits** associés à **16 photos réelles locales**
 - **Thème clair luxe** : fond `#FAFAFA`, surfaces blanches, encre `#111111`, accent champagne `#C5A059`
+- **Logo client intégré** dans l’en-tête collant, le pied de page et les icônes du site, avec un repli local automatique
 - **PWA installable** avec manifeste, icônes et note « Ajouter à l’écran d’accueil »
 - **Commande WhatsApp** pré-remplie : articles, quantités, sous-total, réception, commune, repère, paiement et nom complet
 - **Aucun serveur, aucune base de données, aucun paiement en ligne**
@@ -143,9 +144,12 @@ Deux visuels éditoriaux sont ajoutés en plus des photos produits : `public/ima
 ### 4. Mettre à jour les métadonnées et l’identité visuelle
 
 - Dans `index.html` : `lang="fr"`, titre, description, `theme-color` à `#FAFAFA`, balises Open Graph et Twitter, lien du manifeste.
-- Dans `public/favicon.svg` et `public/icons/` : monogramme **FÉ** noir et champagne.
-- Dans `public/manifest.webmanifest` : nom, nom court, description, couleurs et icônes.
+- Logo principal : `public/logo.png.jpeg`, fourni par la boutique et affiché dans l’en-tête collant et le pied de page par `src/components/BrandLogo.jsx` (texte alternatif **Forever éclat boutique**, dimensions carrées, `object-fit: contain`). En cas d’échec de chargement, le composant bascule sur le monogramme local `public/favicon.svg`.
+- Icônes dérivées du logo : `public/favicon.ico`, `public/icons/logo-favicon-32.png`, `public/icons/logo-apple-touch-icon.png`, `public/icons/logo-192.png`, `public/icons/logo-512.png` et `public/icons/logo-maskable-512.png`.
+- Dans `public/manifest.webmanifest` : nom, nom court, description, couleurs et références des icônes `logo-192.png`, `logo-512.png` et `logo-maskable-512.png`.
 - Dans `public/images/og-forever-eclat.jpg` : visuel de partage 1200 × 630 px.
+
+Pour changer de logo, remplacez `public/logo.png.jpeg` par une image carrée, puis régénérez les icônes dérivées aux mêmes dimensions et noms. Le logo reste affiché à taille fixe et ne déforme jamais l’image grâce à `object-fit: contain`.
 
 ### 5. Tester la commande
 
@@ -161,7 +165,7 @@ https://wa.me/2250141497704?text=…
 
 ## Ajouter à l’écran d’accueil
 
-Le catalogue est une **PWA installable** grâce à son manifeste minimal et à ses icônes 192 px, 512 px et maskable.
+Le catalogue est une **PWA installable** grâce à son manifeste minimal et à ses icônes dérivées du logo : 192 px, 512 px, maskable et Apple Touch.
 
 - **Android — Chrome** : ouvrez l’adresse du site, touchez le menu **⋮**, puis **Ajouter à l’écran d’accueil** ou **Installer l’application**.
 - **iPhone — Safari** : ouvrez l’adresse du site, touchez **Partager**, puis **Sur l’écran d’accueil**.
@@ -186,7 +190,7 @@ Le dossier `dist/` peut aussi être envoyé sur Netlify, Cloudflare Pages, GitHu
 
 ### Vitrine
 
-- En-tête **collant** avec nom, localisation, horaires et statut **Ouvert / Fermé** calculé en direct.
+- En-tête **collant** avec logo client, nom, localisation, horaires et statut **Ouvert / Fermé** calculé en direct.
 - Bandeau éditorial clair, titre en serif et visuel du produit favori.
 - Recherche instantanée sur le nom, la catégorie, la description, le mode d’emploi, le format et le badge.
 - Filtres par catégorie : **Tout**, **Bien-être & Aloe**, **Soins Visage & Corps**, **Nutrition & Minceur**, **Packs & Promos**.
@@ -245,15 +249,17 @@ En mode **Retrait**, le reçu remplace le bloc livraison par le mode de récepti
 ```text
 forever-eclat-boutique/
 ├─ public/
-│  ├─ icons/                       # icônes PWA 192, 512, maskable et Apple
+│  ├─ icons/                       # icônes PWA et Apple dérivées du logo
+│  ├─ logo.png.jpeg                # logo fourni par la boutique
 │  ├─ images/
 │  │  ├─ products/                 # 16 photos produits réelles (.jpg)
 │  │  ├─ og-forever-eclat.jpg      # visuel de partage 1200 × 630
 │  │  └─ placeholder-produit.svg   # repli local en cas de photo manquante
-│  ├─ favicon.svg
+│  ├─ favicon.ico                  # favicon multi-tailles dérivé du logo
+│  ├─ favicon.svg                  # monogramme local de repli
 │  └─ manifest.webmanifest
 ├─ src/
-│  ├─ components/                  # Header, Hero, ProductCard, ProductImage, CartDrawer…
+│  ├─ components/                  # BrandLogo, Header, Hero, ProductCard, ProductImage, CartDrawer…
 │  ├─ data/
 │  │  └─ catalogConfig.js          # ⭐ configuration client
 │  ├─ lib/
@@ -283,7 +289,6 @@ forever-eclat-boutique/
 - Les frais de livraison ne sont pas calculés automatiquement : la fourchette est affichée et le vendeur la confirme sur WhatsApp.
 - Le catalogue n’a pas de backend. Pour gérer un stock réel ou un historique de commandes, ajoutez une API (Firebase, Supabase, etc.).
 - Les compléments alimentaires présentés ne remplacent pas une alimentation variée et équilibrée ni un mode de vie sain.
-- Après toute modification de `catalogConfig.js`, d’une photo ou d’une icône, relancez `npm run build` avant de redéployer.
+- Après toute modification de `catalogConfig.js`, d’une photo, du logo ou d’une icône, relancez `npm run build` avant de redéployer.
 
 Bonnes ventes à Abidjan.
-"# forever-eclat-boutique" 

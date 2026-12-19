@@ -167,29 +167,17 @@ p {
   text-decoration: none;
 }
 
-.brand-mark {
-  position: relative;
-  display: grid;
-  flex-shrink: 0;
-  width: 42px;
-  height: 42px;
-  place-items: center;
+.brand-logo {
+  display: block;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  padding: 2px;
+  border: 1px solid rgba(197, 160, 89, 0.45);
   border-radius: 50%;
-  background: var(--ink);
-  box-shadow: 0 10px 20px -14px rgba(17, 17, 17, 0.55);
-  color: #fafafa;
-  font-family: var(--font-display);
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-}
-
-.brand-mark::after {
-  position: absolute;
-  inset: 3px;
-  border: 1px solid rgba(197, 160, 89, 0.82);
-  border-radius: 50%;
-  content: "";
+  background: #ffffff;
+  box-shadow: 0 10px 20px -14px rgba(17, 17, 17, 0.45);
+  object-fit: contain;
 }
 
 .brand-copy {
@@ -1283,22 +1271,17 @@ p {
   gap: 11px;
 }
 
-.footer-brand__mark {
-  display: grid;
-  width: 40px;
-  height: 40px;
+.footer-logo {
+  display: block;
+  width: 64px;
+  height: 64px;
   flex-shrink: 0;
-  place-items: center;
+  padding: 3px;
+  border: 1px solid var(--line-warm);
   border-radius: 50%;
-  background: var(--ink);
-  box-shadow:
-    inset 0 0 0 3px var(--ink),
-    inset 0 0 0 4px rgba(197, 160, 89, 0.75);
-  color: #fafafa;
-  font-family: var(--font-display);
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: 0.03em;
+  background: #ffffff;
+  box-shadow: 0 14px 26px -20px rgba(17, 17, 17, 0.38);
+  object-fit: contain;
 }
 
 .footer-brand strong {
@@ -2479,10 +2462,14 @@ img[data-fallback="true"] {
     gap: 11px;
   }
 
-  .brand-mark {
-    width: 46px;
-    height: 46px;
-    font-size: 17px;
+  .brand-logo {
+    width: 52px;
+    height: 52px;
+  }
+
+  .footer-logo {
+    width: 72px;
+    height: 72px;
   }
 
   .brand-name {
@@ -2746,10 +2733,9 @@ img[data-fallback="true"] {
     font-size: 11px;
   }
 
-  .brand-mark {
-    width: 48px;
-    height: 48px;
-    font-size: 18px;
+  .brand-logo {
+    width: 58px;
+    height: 58px;
   }
 
   .brand-name {
@@ -3200,10 +3186,9 @@ img[data-fallback="true"] {
     gap: 9px;
   }
 
-  .brand-mark {
-    width: 38px;
-    height: 38px;
-    font-size: 15px;
+  .brand-logo {
+    width: 42px;
+    height: 42px;
   }
 
   .brand-name {
@@ -3314,8 +3299,10 @@ img[data-fallback="true"] {
 }
 
 @media (max-width: 345px) {
-  .brand-mark {
-    display: none;
+  .brand-logo {
+    width: 34px;
+    height: 34px;
+    padding: 1px;
   }
 
   .brand-name {
