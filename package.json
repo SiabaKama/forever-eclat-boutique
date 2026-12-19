@@ -1,0 +1,20 @@
+{
+  "name": "forever-eclat-boutique",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Catalogue WhatsApp de Forever éclat boutique : produits Forever Living authentiques pour le bien-être, les soins et la vitalité à Abidjan.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.0.4",
+    "vite": "^7.1.7"
+  }
+}
